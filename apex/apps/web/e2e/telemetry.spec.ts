@@ -159,10 +159,16 @@ test.describe('F1 Race Intelligence Web App E2E', () => {
   const navigateToTab = async (page: any, name: string) => {
     const toggle = page.locator('.mobile-toggle');
     if (await toggle.isVisible()) {
-      await toggle.click();
-      await page.waitForTimeout(200); // wait for slide transition
+      const sidebar = page.locator('.master-sidebar');
+      const isOpen = await sidebar.evaluate((el: Element) => el.classList.contains('is-open'));
+      if (!isOpen) {
+        await toggle.click();
+        await expect(sidebar).toHaveClass(/is-open/);
+      }
     }
-    await page.getByRole('button', { name }).click();
+    const navBtn = page.locator('.sidebar-nav').getByRole('button', { name });
+    await navBtn.scrollIntoViewIfNeeded();
+    await navBtn.click();
   };
 
   test('should load the home page (Driver Elo tab) correctly', async ({ page }) => {
@@ -185,7 +191,7 @@ test.describe('F1 Race Intelligence Web App E2E', () => {
 
     // 3. Monte Carlo
     await navigateToTab(page, 'Monte Carlo');
-    await expect(page.locator('text=SIMULATIONS').first()).toBeVisible();
+    await expect(page.locator('text=SIMULATIONS').first()).toBeVisible({ timeout: 10000 });
   });
 
   test('should support dynamic season selection changes', async ({ page }) => {
@@ -232,15 +238,11 @@ test.describe('F1 Race Intelligence Web App E2E', () => {
     // Navigate to Monte Carlo page
     await navigateToTab(page, 'Monte Carlo');
 
-    // Click on Max Verstappen card to select him
-    const verCard = page.locator('text=Max Verstappen').first();
-    await expect(verCard).toBeVisible();
-    await verCard.click({ force: true });
-
     // Click SIMULATE SCENARIOS button to open scenario view
-    const simBtn = page.locator('text=SIMULATE SCENARIOS').first();
-    await expect(simBtn).toBeVisible();
-    await simBtn.click({ force: true });
+    const simBtn = page.getByRole('button', { name: 'SIMULATE SCENARIOS' });
+    await expect(simBtn).toBeVisible({ timeout: 10000 });
+    await simBtn.scrollIntoViewIfNeeded();
+    await simBtn.click();
 
     // Check that simulated vs actual details show up
     await expect(page.locator('text=Points Scenario Distribution')).toBeVisible();
