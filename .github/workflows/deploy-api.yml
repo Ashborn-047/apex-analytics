@@ -1,12 +1,7 @@
 name: Deploy API Service to Fly.io
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "apex/apps/api/**"
-      - "apex/packages/**"
-      - ".github/workflows/deploy-api.yml"
+  # Disabled automatic Fly.io deploy on 2026-12-15 (cloud ramp-down)
   workflow_dispatch:
 
 jobs:

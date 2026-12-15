@@ -1,5 +1,8 @@
 # APEX — F1 Analytical Platform & Prediction Engine
 
+> [!WARNING]
+> **Cloud Hosting Ramped Down (2026-12-15):** Fly.io cloud services (`apex-f1-api` suspended, `apex-f1-db` and `apex-f1-ml` removed) have been ramped down to stop ongoing cloud billing. Local development via `docker compose` / `localhost` remains active. See [md/fly-ramp-down-2026-12-15.md](md/fly-ramp-down-2026-12-15.md) for details.
+
 APEX is the analytical and historical brain that sits alongside Silverwall (the live F1 pitwall application). While Silverwall handles live telemetry and active race-weekend state, APEX drives historical statistics, strategy simulations, 3D track renderers, and machine learning outcomes.
 
 <p align="center">
